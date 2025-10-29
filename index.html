@@ -5,27 +5,56 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>November 2025 Calendar</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
         body {
             margin: 0;
-            padding: 20px;
+            padding: 10px;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             background: #f5f5dc;
         }
+        #calendar-container {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            justify-content: center;
+        }
         canvas {
             border: 2px solid #333;
             background: white;
+            width: 100%;
+            height: auto;
+            display: block;
         }
     </style>
 </head>
 <body>
-    <canvas id="calendar" width="800" height="900"></canvas>
+    <div id="calendar-container">
+        <canvas id="calendar" width="800" height="900"></canvas>
+    </div>
     
     <script>
         const canvas = document.getElementById('calendar');
         const ctx = canvas.getContext('2d');
+        
+        // Function to scale canvas for different screen sizes
+        function scaleCanvas() {
+            const container = document.getElementById('calendar-container');
+            const containerWidth = container.offsetWidth;
+            const scale = containerWidth / 800;
+            
+            // Set display size (css pixels)
+            canvas.style.width = containerWidth + 'px';
+            canvas.style.height = (900 * scale) + 'px';
+        }
+        
+        // Scale on load and resize
+        window.addEventListener('load', scaleCanvas);
+        window.addEventListener('resize', scaleCanvas);
         
         // Set background
         ctx.fillStyle = '#fffef9';
