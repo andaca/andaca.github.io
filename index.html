@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>November 2025 Calendar</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #f5f5dc;
+        }
+        canvas {
+            border: 2px solid #333;
+            background: white;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="calendar" width="800" height="900"></canvas>
+    
+    <script>
+        const canvas = document.getElementById('calendar');
+        const ctx = canvas.getContext('2d');
+        
+        // Set background
+        ctx.fillStyle = '#fffef9';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        // Helper function for hand-drawn effect
+        function drawWobblyLine(x1, y1, x2, y2) {
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            
+            const segments = 20;
+            for (let i = 1; i <= segments; i++) {
+                const t = i / segments;
+                const x = x1 + (x2 - x1) * t + (Math.random() - 0.5) * 2;
+                const y = y1 + (y2 - y1) * t + (Math.random() - 0.5) * 2;
+                ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+        }
+        
+        // Title
+        ctx.font = 'bold 48px "Comic Sans MS", cursive';
+        ctx.fillStyle = '#2c3e50';
+        ctx.textAlign = 'center';
+        ctx.fillText('November 2025', canvas.width / 2, 60);
+        
+        // Draw decorative underline
+        ctx.strokeStyle = '#2c3e50';
+        ctx.lineWidth = 2;
+        drawWobblyLine(250, 75, 550, 75);
+        
+        // Calendar grid setup
+        const startX = 50;
+        const startY = 120;
+        const cellWidth = 100;
+        const cellHeight = 110;
+        const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        
+        // Draw day headers
+        ctx.font = 'bold 18px "Comic Sans MS", cursive';
+        ctx.fillStyle = '#34495e';
+        for (let i = 0; i < 7; i++) {
+            ctx.fillText(days[i], startX + i * cellWidth + cellWidth / 2, startY + 25);
+        }
+        
+        // Draw grid with wobbly lines
+        ctx.strokeStyle = '#7f8c8d';
+        ctx.lineWidth = 1.5;
+        
+        // Horizontal lines
+        for (let i = 0; i <= 6; i++) {
+            drawWobblyLine(startX, startY + 40 + i * cellHeight, startX + 7 * cellWidth, startY + 40 + i * cellHeight);
+        }
+        
+        // Vertical lines
+        for (let i = 0; i <= 7; i++) {
+            drawWobblyLine(startX + i * cellWidth, startY + 40, startX + i * cellWidth, startY + 40 + 6 * cellHeight);
+        }
+        
+        // November 2025 starts on Saturday (day 6)
+        const firstDay = 6;
+        const daysInMonth = 30;
+        
+        // Fill in dates
+        ctx.font = '20px "Comic Sans MS", cursive';
+        ctx.textAlign = 'left';
+        
+        let day = 1;
+        for (let week = 0; week < 6; week++) {
+            for (let dayOfWeek = 0; dayOfWeek < 7; dayOfWeek++) {
+                if ((week === 0 && dayOfWeek < firstDay) || day > daysInMonth) {
+                    continue;
+                }
+                
+                const x = startX + dayOfWeek * cellWidth + 10;
+                const y = startY + 40 + week * cellHeight + 25;
+                
+                // Highlight weekends
+                if (dayOfWeek === 0 || dayOfWeek === 6) {
+                    ctx.fillStyle = '#ffeaa7';
+                    ctx.fillRect(startX + dayOfWeek * cellWidth + 2, startY + 40 + week * cellHeight + 2, cellWidth - 4, cellHeight - 4);
+                }
+                
+                // Draw day number
+                ctx.fillStyle = '#2c3e50';
+                ctx.fillText(day, x, y);
+                
+                // Add events
+                ctx.font = 'bold 14px "Comic Sans MS", cursive';
+                
+                // Weekend of 8th-9th: "Claire & Andy"
+                if (day === 8 || day === 9) {
+                    ctx.fillStyle = '#e74c3c';
+                    const eventX = startX + dayOfWeek * cellWidth + 10;
+                    const eventY = y + 25;
+                    
+                    // Draw a little hand-drawn box
+                    ctx.strokeStyle = '#e74c3c';
+                    ctx.lineWidth = 2;
+                    drawWobblyLine(eventX - 5, eventY - 15, eventX + 85, eventY - 15);
+                    drawWobblyLine(eventX - 5, eventY + 5, eventX + 85, eventY + 5);
+                    drawWobblyLine(eventX - 5, eventY - 15, eventX - 5, eventY + 5);
+                    drawWobblyLine(eventX + 85, eventY - 15, eventX + 85, eventY + 5);
+                    
+                    ctx.fillText('Claire &', eventX, eventY - 3);
+                    ctx.fillText('Andy', eventX, eventY + 12);
+                }
+                
+                // Weekend of 22nd-23rd: "Claire & Andy...?"
+                if (day === 22 || day === 23) {
+                    ctx.fillStyle = '#9b59b6';
+                    const eventX = startX + dayOfWeek * cellWidth + 10;
+                    const eventY = y + 25;
+                    
+                    // Draw a little hand-drawn box
+                    ctx.strokeStyle = '#9b59b6';
+                    ctx.lineWidth = 2;
+                    drawWobblyLine(eventX - 5, eventY - 15, eventX + 85, eventY - 15);
+                    drawWobblyLine(eventX - 5, eventY + 5, eventX + 85, eventY + 5);
+                    drawWobblyLine(eventX - 5, eventY - 15, eventX - 5, eventY + 5);
+                    drawWobblyLine(eventX + 85, eventY - 15, eventX + 85, eventY + 5);
+                    
+                    ctx.fillText('Claire &', eventX, eventY - 3);
+                    ctx.fillText('Andy...?', eventX, eventY + 12);
+                }
+                
+                ctx.font = '20px "Comic Sans MS", cursive';
+                day++;
+            }
+        }
+        
+        // Add some decorative doodles
+        ctx.strokeStyle = '#95a5a6';
+        ctx.lineWidth = 2;
+        
+        // Stars
+        function drawStar(x, y, size) {
+            ctx.beginPath();
+            for (let i = 0; i < 5; i++) {
+                const angle = (i * 4 * Math.PI) / 5 - Math.PI / 2;
+                const xPos = x + size * Math.cos(angle);
+                const yPos = y + size * Math.sin(angle);
+                if (i === 0) ctx.moveTo(xPos, yPos);
+                else ctx.lineTo(xPos, yPos);
+            }
+            ctx.closePath();
+            ctx.stroke();
+        }
+        
+        drawStar(730, 100, 15);
+        drawStar(70, 100, 12);
+        
+        // Hearts
+        function drawHeart(x, y, size) {
+            ctx.beginPath();
+            ctx.moveTo(x, y + size / 4);
+            ctx.quadraticCurveTo(x, y, x + size / 2, y);
+            ctx.quadraticCurveTo(x + size, y, x + size, y + size / 4);
+            ctx.quadraticCurveTo(x + size, y + size / 2, x + size / 2, y + size);
+            ctx.quadraticCurveTo(x, y + size / 2, x, y + size / 4);
+            ctx.stroke();
+        }
+        
+        ctx.strokeStyle = '#e74c3c';
+        drawHeart(680, 50, 20);
+    </script>
+</body>
+</html>
